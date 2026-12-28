@@ -19,7 +19,7 @@ Lê isto antes de tocar no repositório. Estas regras existem porque já houve u
 
 ## Ativos bloqueados (não substituir sem decisão expressa de Renato)
 
-- **Banner do podcast**: cápsula arco-íris cortada exatamente ao meio, com as duas metades ligadas só pelas barras luminosas da onda sonora, sem texto nenhum. Ficheiro aprovado: `weekly-arte-banner.webp` (2400×1140), guardado fora do repo em `~/workspace/podcasts/capas-finais/`. O push repõe este banner automaticamente se o HTML exportado trouxer outro.
+- **Banner do podcast**: cápsula arco-íris cortada exatamente ao meio, com as duas metades ligadas só pelas barras luminosas da onda sonora, sem texto nenhum. Ficheiro aprovado: `weekly-arte-banner.webp` (2400×1200, 2:1), guardado fora do repo em `~/workspace/podcasts/capas-finais/`. O push repõe este banner automaticamente se o HTML exportado trouxer outro.
 - **Capas de partilha** (4:3, fundo quase preto, título com os A em Λ, assinatura `magicpill.studio` minúscula centrada em baixo):
   - `og-daily.jpg` — capa do Daily, servida como og:image de `index.html`.
   - `og-cover.jpg` — capa do Weekly, servida como og:image de `podcast.html`.
