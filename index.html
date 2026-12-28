@@ -1092,7 +1092,9 @@
          Regra permanente: copiar apenas os 5 Destaques do dia,
          nunca a edição completa. Na atualização diária, substituir
          só DAY_SUMMARY pelos 5 Destaques novos, heading DAILY AI NEWS,
-         date em itálico, cada um só com título e URL da fonte. */
+         date em itálico, linha com o link da página
+         (https://foan82.github.io/daily-ai-news/) a abrir o bloco,
+         depois cada destaque com seta, título e URL da fonte. */
       var DAY_SUMMARY = {
         "heading": "DAILY AI NEWS",
         "date": "27 de dezembro de 2026",
@@ -1108,14 +1110,13 @@
         return clean(text).replace(/\*/g, "").replace(/\s*[\u2014\u2013]\s*/g, ", ");
       }
       function daySummaryText() {
-        var lines = ["*" + copyLine(DAY_SUMMARY.heading) + "*", "_" + copyLine(DAY_SUMMARY.date) + "_", ""];
+        var lines = ["*" + copyLine(DAY_SUMMARY.heading) + "*", "_" + copyLine(DAY_SUMMARY.date) + "_", "https://foan82.github.io/daily-ai-news/"];
         DAY_SUMMARY.items.slice(0, 5).forEach(function (item) {
-          lines.push("*" + copyLine(item.title) + "*");
+          lines.push("→ " + copyLine(item.title));
           if (item.url) lines.push(item.url);
-          lines.push("");
         });
         lines.push("_Conteúdo criado com assistência de IA generativa._");
-        return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+        return lines.join("\n").trim();
       }
       function selectAll(ta) {
         ta.focus({ preventScroll: true });
@@ -1328,7 +1329,7 @@
           var epLabel = ep.getAttribute("data-ep-label") || "";
           var week = ep.getAttribute("data-week-label") || "";
           var line2 = week ? epLabel + " · " + week : epLabel;
-          return "*WEEKLY AI NEWS IN AUDIO*\n_" + line2 + "_\nOuvir: https://foan82.github.io/daily-ai-news/#podcast\n_Conteúdo criado com assistência de IA generativa._";
+          return "*WEEKLY AI NEWS IN AUDIO*\n_" + line2 + "_\nOuvir: https://foan82.github.io/daily-ai-news/podcast.html\n_Conteúdo criado com assistência de IA generativa._";
         }
         if (epCopyPanel && epCopyPanelText) {
           document.getElementById("episodeCopyPanelBtn").addEventListener("click", function () {
