@@ -1,5 +1,11 @@
 # CHANGELOG — Daily AI News
 
+## 2026-12-28 — Favicon e ícone de app
+
+- Criados favicon (ico + PNG 192/512) e ícone de app (apple-touch-icon 180×180, master 1024) a partir da arte aprovada da cápsula cortada, mais `manifest.webmanifest`.
+- Nome de app transversal: «Magic AI News» (curto: «AI News»), em `apple-mobile-web-app-title` e no manifest.
+- O guardrail do push passa a injetar as ligações/metas dos ícones no `<head>` quando a exportação não as trouxer, e a verificá-las como invariante.
+
 ## 2026-12-28 — Arquitetura anti-retrocesso
 
 - Criados `AGENTS.md` (contrato de operação, invariantes, fluxos) e `STATUS.md` (estado vivo) no repositório.

@@ -24,6 +24,7 @@ Lê isto antes de tocar no repositório. Estas regras existem porque já houve u
   - `og-daily.jpg` — capa do Daily, servida como og:image de `index.html`.
   - `og-cover.jpg` — capa do Weekly, servida como og:image de `podcast.html`.
 - **`podcast.html`**: página de partilha do podcast; redireciona para a vista Podcast e carrega as og tags do Weekly. Não alterar sem verificar o redirect e as metas.
+- **Ícones da página** (favicon e ícone de app, a partir da arte aprovada da cápsula cortada): `apple-touch-icon.png` (180×180), `favicon-192.png`, `favicon-512.png`, `favicon.ico`, `icon-1024.png` e `manifest.webmanifest`. Nome de app transversal ao Daily e ao Weekly: **Magic AI News** (nome curto: **AI News**). O push injeta as ligações e metas dos ícones no `<head>` se a exportação não as trouxer.
 
 ## Invariantes da página (o push verifica e recusa se faltarem)
 
@@ -37,6 +38,7 @@ Lê isto antes de tocar no repositório. Estas regras existem porque já houve u
 8. Áudio dos episódios só para ouvir no leitor da página, sem botão nem link de download.
 9. Linhas de episódio sem imagem: «EP 0X», intervalo da semana, duração, botão play redondo à direita e botão de copiar ao lado do play.
 10. A vista Daily mantém-se como aprovada: identidade Magic Pill, 5 visíveis por dia (destaques primeiro), teto de 20 por dia, resto em arquivo pesquisável.
+11. Favicon e ícone de app presentes no `<head>` (apple-touch-icon, favicon, manifest), com o nome de app «Magic AI News» em `apple-mobile-web-app-title`.
 
 ## Fluxos de atualização
 
