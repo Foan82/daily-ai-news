@@ -1095,7 +1095,7 @@
          nunca a edição completa. Na atualização diária, substituir
          só DAY_SUMMARY pelos 5 Destaques novos, heading DAILY AI NEWS,
          date em itálico, linha com o link da página
-         (https://foan82.github.io/daily-ai-news/) a abrir o bloco,
+         (https://magicpill.studio/ai-news) a abrir o bloco,
          depois cada destaque com seta, título e URL da fonte. */
       var DAY_SUMMARY = {
         "heading": "DAILY AI NEWS",
@@ -1112,7 +1112,7 @@
         return clean(text).replace(/\*/g, "").replace(/\s*[\u2014\u2013]\s*/g, ", ");
       }
       function daySummaryText() {
-        var lines = ["*" + copyLine(DAY_SUMMARY.heading) + "*", "_" + copyLine(DAY_SUMMARY.date) + "_", "https://foan82.github.io/daily-ai-news/"];
+        var lines = ["*" + copyLine(DAY_SUMMARY.heading) + "*", "_" + copyLine(DAY_SUMMARY.date) + "_", "https://magicpill.studio/ai-news"];
         DAY_SUMMARY.items.slice(0, 5).forEach(function (item) {
           lines.push("→ " + copyLine(item.title));
           if (item.url) lines.push(item.url);
@@ -1331,7 +1331,7 @@
           var epLabel = ep.getAttribute("data-ep-label") || "";
           var week = ep.getAttribute("data-week-label") || "";
           var line2 = week ? epLabel + " · " + week : epLabel;
-          return "*WEEKLY AI NEWS IN AUDIO*\n_" + line2 + "_\nOuvir: https://foan82.github.io/daily-ai-news/podcast.html\n_Conteúdo criado com assistência de IA generativa._";
+          return "*WEEKLY AI NEWS IN AUDIO*\n_" + line2 + "_\nOuvir: https://magicpill.studio/ai-news-podcast\n_Conteúdo criado com assistência de IA generativa._";
         }
         if (epCopyPanel && epCopyPanelText) {
           document.getElementById("episodeCopyPanelBtn").addEventListener("click", function () {
