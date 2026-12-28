@@ -1093,7 +1093,7 @@
          destaques primeiro). Formato: heading DAILY AI NEWS, data
          da edição em itálico, linha com o link da página
          (https://magicpill.studio/ai-news), depois cada item com
-         seta, título a bold e URL da fonte.
+         título a bold e URL da fonte.
          Espaçamento: linha em branco entre o link geral e as notícias,
          linha em branco entre cada notícia e linha em branco antes
          do disclaimer final. Assim, quando a rotina diária atualiza
@@ -1114,7 +1114,7 @@
         });
         var lines = ["*" + copyLine(COPY_HEADING) + "*", "_" + copyLine(formatDayShort(latestDay)) + "_", COPY_PAGE_URL, ""];
         editionItems.slice(0, 5).forEach(function (item) {
-          lines.push("→ *" + copyLine(item.title) + "*");
+          lines.push("*" + copyLine(item.title) + "*");
           if (item.link) lines.push(item.link);
           lines.push("");
         });

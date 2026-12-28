@@ -1,5 +1,9 @@
 # CHANGELOG — Daily AI News
 
+## 2026-12-28 — Seta removida dos títulos da cópia
+
+- A pedido de Renato, cada notícia no bloco copiado do Daily passa a ser só `*título*` a bold e o link, sem a seta `→` inicial. Invariante do guardrail atualizado em conformidade.
+
 ## 2026-12-28 — Cópia do Daily dessincronizada (causa e correção)
 
 - **Problema (reportado por Renato):** o botão Copiar trazia uma notícia de ontem em vez da edição de hoje.
