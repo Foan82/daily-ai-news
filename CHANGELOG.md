@@ -1,5 +1,9 @@
 # CHANGELOG — Daily AI News
 
+## 2026-12-28 — Formato da cópia do Daily com parágrafos
+
+- O bloco copiado do Daily passa a ter linha em branco entre o link geral e as notícias, títulos a bold (`→ *título*`), linha em branco entre cada notícia e linha em branco antes do disclaimer. Formato registado como invariante no AGENTS.md e verificado pelo guardrail do push.
+
 ## 2026-12-28 — Favicon e ícone de app
 
 - Criados favicon (ico + PNG 192/512) e ícone de app (apple-touch-icon 180×180, master 1024) a partir da arte aprovada da cápsula cortada, mais `manifest.webmanifest`.

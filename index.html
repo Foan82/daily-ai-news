@@ -1089,7 +1089,10 @@
          só DAY_SUMMARY pelos 5 Destaques novos, heading DAILY AI NEWS,
          date em itálico, linha com o link da página
          (https://magicpill.studio/ai-news) a abrir o bloco,
-         depois cada destaque com seta, título e URL da fonte. */
+         depois cada destaque com seta, título a bold e URL da fonte.
+         Espaçamento: linha em branco entre o link geral e as notícias,
+         linha em branco entre cada notícia e linha em branco antes
+         do disclaimer final. */
       var DAY_SUMMARY = {
         "heading": "DAILY AI NEWS",
         "date": "27 de dezembro de 2026",
@@ -1105,10 +1108,11 @@
         return clean(text).replace(/\*/g, "").replace(/\s*[\u2014\u2013]\s*/g, ", ");
       }
       function daySummaryText() {
-        var lines = ["*" + copyLine(DAY_SUMMARY.heading) + "*", "_" + copyLine(DAY_SUMMARY.date) + "_", "https://magicpill.studio/ai-news"];
+        var lines = ["*" + copyLine(DAY_SUMMARY.heading) + "*", "_" + copyLine(DAY_SUMMARY.date) + "_", "https://magicpill.studio/ai-news", ""];
         DAY_SUMMARY.items.slice(0, 5).forEach(function (item) {
-          lines.push("→ " + copyLine(item.title));
+          lines.push("→ *" + copyLine(item.title) + "*");
           if (item.url) lines.push(item.url);
+          lines.push("");
         });
         lines.push("_Conteúdo criado com assistência de IA generativa._");
         return lines.join("\n").trim();
