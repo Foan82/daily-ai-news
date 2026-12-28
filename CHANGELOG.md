@@ -1,0 +1,26 @@
+# CHANGELOG — Daily AI News
+
+## 2026-12-28 — Arquitetura anti-retrocesso
+
+- Criados `AGENTS.md` (contrato de operação, invariantes, fluxos) e `STATUS.md` (estado vivo) no repositório.
+- O push passou a correr um guardrail: repõe o banner bloqueado do podcast a partir do ficheiro aprovado e recusa publicar se algum invariante faltar.
+- Rotinas diária e semanal atualizadas para este fluxo.
+
+## 2026-12-28 — Incidente: retrocesso da vista Podcast
+
+- **Sintoma**: de manhã, a página pública voltou a mostrar a vista Podcast antiga (banner original, subtítulo antigo, texto duplicado por baixo do banner, links de cópia antigos).
+- **Causa**: as correções da madrugada foram aplicadas ao HTML exportado, mas a fonte da página é o espaço Muse `ai-daily-news`, que ainda tinha a versão antiga. A rotina diária das 06:55 exportou o espaço e escreveu por cima das correções, e o push publicou essa versão.
+- **Correção**: correções aplicadas na fonte (o espaço), nova exportação e novo push; verificação ponto a ponto no endereço público.
+- **Prevenção**: guardrail no push + regra no AGENTS.md: alterações duradouras fazem-se no espaço, nunca só no HTML exportado.
+
+## 2026-12-28 — Vista Podcast fechada (madrugada)
+
+- Banner novo só com a imagem (cápsula cortada ao meio pela onda sonora), sem título; proporção corrigida sem distorção, margem por cima para o brilho completo, bordas fundidas na cor do fundo.
+- Texto único em cima: «Todas as semanas, um resumo em poucos minutos de áudio.»; removido o descritivo duplicado por baixo do banner.
+- Links de cópia passam a ser os da Magic Pill: /ai-news e /ai-news-podcast. Toast do episódio: «Link para o podcast copiado». Toasts mais largos.
+- Capas de partilha finais aplicadas: Daily e Weekly em 4:3, A em Λ, assinatura magicpill.studio.
+
+## 2026-12-28 — Migração para o GitHub
+
+- Repositório público Foan82/daily-ai-news criado; GitHub Pages ativo em https://foan82.github.io/daily-ai-news/.
+- Publicação automática ligada nas rotinas diária e semanal. Token fine-grained limitado a este repositório, guardado no cofre seguro.
