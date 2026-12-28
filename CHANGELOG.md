@@ -1,5 +1,12 @@
 # CHANGELOG — Daily AI News
 
+## 2026-12-28 — Cópia do Daily dessincronizada (causa e correção)
+
+- **Problema (reportado por Renato):** o botão Copiar trazia uma notícia de ontem em vez da edição de hoje.
+- **Causa:** o texto da cópia vinha de um bloco estático `DAY_SUMMARY`, separado dos dados das notícias; a lista atualizava, o bloco não.
+- **Correção:** `DAY_SUMMARY` eliminado. `daySummaryText()` gera o texto no clique a partir do array `DATA` (edição `latestDay`, primeiros 5 por relevância), no formato aprovado. Verificado por simulação do código real: a cópia de hoje devolve exatamente as 3 notícias da edição de 28 de dezembro.
+- **Prevenção:** o guardrail do push recusa publicar se `DAY_SUMMARY` existir no HTML.
+
 ## 2026-12-28 — Formato da cópia do Daily com parágrafos
 
 - O bloco copiado do Daily passa a ter linha em branco entre o link geral e as notícias, títulos a bold (`→ *título*`), linha em branco entre cada notícia e linha em branco antes do disclaimer. Formato registado como invariante no AGENTS.md e verificado pelo guardrail do push.

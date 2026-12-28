@@ -1084,37 +1084,41 @@
       });
 
       /* ----- Copy: resumo curto do dia para colar no WhatsApp -----
-         Regra permanente: copiar apenas os 5 Destaques do dia,
-         nunca a edição completa. Na atualização diária, substituir
-         só DAY_SUMMARY pelos 5 Destaques novos, heading DAILY AI NEWS,
-         date em itálico, linha com o link da página
-         (https://magicpill.studio/ai-news) a abrir o bloco,
-         depois cada destaque com seta, título a bold e URL da fonte.
+         Regra permanente: o texto é gerado no momento do clique a
+         partir dos mesmos dados (DATA) que alimentam a lista, nunca
+         de um bloco fixo separado. Usa-se o grupo da edição atual
+         (latestDay, o primeiro grupo renderizado, com o corte das
+         06:00 de Lisboa já aplicado em editionDay) e os seus
+         primeiros 5 itens pela mesma ordem da lista (relevância,
+         destaques primeiro). Formato: heading DAILY AI NEWS, data
+         da edição em itálico, linha com o link da página
+         (https://magicpill.studio/ai-news), depois cada item com
+         seta, título a bold e URL da fonte.
          Espaçamento: linha em branco entre o link geral e as notícias,
          linha em branco entre cada notícia e linha em branco antes
-         do disclaimer final. */
-      var DAY_SUMMARY = {
-        "heading": "DAILY AI NEWS",
-        "date": "27 de dezembro de 2026",
-        "items": [
-                {
-                        "title": "Qwen Code 0.32.0 traz painel Agent Team ao vivo e Skills executadas a partir do local instalado",
-                        "summary": "Versão 0.32.0 do agente de código aberto da Qwen, 275 commits desde a 0.31.1, com painel Agent Team ao vivo na Web Shell, que mostra progresso, responsáveis e bloqueios por sessão e separa submissão de verificação, e com uma mudança incompatível, o serve deixa de copiar Skills por turno e executa-as a partir dos caminhos instalados, preservando imports relativos, descoberta, permissões e hooks, modelo base não indicado, é um harness. Disponível e open source Apache-2.0 via npm ou binários no GitHub, grátis, custos de modelo ficam a cargo do fornecedor ligado, disponibilidade em Portugal/UE não indicada.",
-                        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0"
-                }
-        ]
-};
+         do disclaimer final. Assim, quando a rotina diária atualiza
+         DATA, o botão copia automaticamente a edição atual. */
+      var COPY_HEADING = "DAILY AI NEWS";
+      var COPY_PAGE_URL = "https://magicpill.studio/ai-news";
+      var COPY_DISCLAIMER = "Conteúdo criado com assistência de IA generativa.";
       function copyLine(text) {
         return clean(text).replace(/\*/g, "").replace(/\s*[\u2014\u2013]\s*/g, ", ");
       }
       function daySummaryText() {
-        var lines = ["*" + copyLine(DAY_SUMMARY.heading) + "*", "_" + copyLine(DAY_SUMMARY.date) + "_", "https://magicpill.studio/ai-news", ""];
-        DAY_SUMMARY.items.slice(0, 5).forEach(function (item) {
+        var editionItems = DATA.filter(function (item) {
+          return item.day === latestDay;
+        }).slice();
+        editionItems.sort(function (a, b) {
+          if (a.relevance !== b.relevance) return b.relevance - a.relevance;
+          return a.idx - b.idx;
+        });
+        var lines = ["*" + copyLine(COPY_HEADING) + "*", "_" + copyLine(formatDayShort(latestDay)) + "_", COPY_PAGE_URL, ""];
+        editionItems.slice(0, 5).forEach(function (item) {
           lines.push("→ *" + copyLine(item.title) + "*");
-          if (item.url) lines.push(item.url);
+          if (item.link) lines.push(item.link);
           lines.push("");
         });
-        lines.push("_Conteúdo criado com assistência de IA generativa._");
+        lines.push("_" + COPY_DISCLAIMER + "_");
         return lines.join("\n").trim();
       }
       function selectAll(ta) {
