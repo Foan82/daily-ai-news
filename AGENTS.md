@@ -30,7 +30,7 @@ Lê isto antes de tocar no repositório. Estas regras existem porque já houve u
 
 1. Subtítulo da vista Podcast: `Todas as semanas, um resumo em poucos minutos de áudio.`
 2. Na vista Podcast não existe texto descritivo por baixo do banner: subtítulo único em cima, depois o banner, depois os episódios (sem bloco `show-info`/`show-desc`).
-3. Botão Copiar do Daily cola o bloco com o link `https://magicpill.studio/ai-news` a abrir o bloco, neste formato exato: `*DAILY AI NEWS*`, data em itálico, link da página, **linha em branco**, cada notícia como `*título*` (bold WhatsApp, **sem seta**) seguida do link, **linha em branco entre cada notícia** e **linha em branco antes do disclaimer** `_Conteúdo criado com assistência de IA generativa._` O texto é **gerado no momento do clique a partir do array DATA** (edição atual = `latestDay`, primeiros 5 por relevância). **É proibido voltar a um bloco estático tipo DAY_SUMMARY**: foi essa a causa da dessincronização de 2026-12-28 (a cópia trazia uma notícia de ontem); o guardrail recusa publicar se `DAY_SUMMARY` existir.
+3. Botão Copiar do Daily cola o bloco com o link `https://magicpill.studio/ai-news` a abrir o bloco, neste formato exato: `*DAILY AI NEWS*`, data em itálico, link da página, **linha em branco**, cada notícia como `*título*` (bold WhatsApp, **sem seta**) seguida do link, **linha em branco entre cada notícia** e **linha em branco antes do disclaimer** `_Conteúdo criado com assistência de IA generativa._` O texto é **gerado no momento do clique a partir do array DATA** (edição atual = `latestDay`, primeiros 5 na ordem editorial, ver invariante 12). **É proibido voltar a um bloco estático tipo DAY_SUMMARY**: foi essa a causa da dessincronização de 2026-12-28 (a cópia trazia uma notícia de ontem); o guardrail recusa publicar se `DAY_SUMMARY` existir.
 4. Botão Copiar do episódio cola o texto com `https://magicpill.studio/ai-news-podcast`.
 5. Mensagem de confirmação do episódio: `Link para o podcast copiado`.
 6. Mensagens de confirmação (toast) largas, ajustadas ao texto (`width: max-content`, até quase à largura do ecrã), para não partirem em três linhas.
@@ -39,6 +39,7 @@ Lê isto antes de tocar no repositório. Estas regras existem porque já houve u
 9. Linhas de episódio sem imagem: «EP 0X», intervalo da semana, duração, botão play redondo à direita e botão de copiar ao lado do play.
 10. A vista Daily mantém-se como aprovada: identidade Magic Pill, 5 visíveis por dia (destaques primeiro), teto de 20 por dia, resto em arquivo pesquisável.
 11. Favicon e ícone de app presentes no `<head>` (apple-touch-icon, favicon, manifest), com o nome de app «Magic AI News» em `apple-mobile-web-app-title`.
+12. **Ordem editorial dos destaques**: em cada edição, os itens marcados como destaque aparecem exatamente na ordem em que estão no array `DATA` (a ordem editorial registada), tanto na lista visível como no texto do botão Copiar. A pontuação interna de relevância ordena **só** os itens não-destaque. O código traz o marcador `ORDEM EDITORIAL` junto à função de ordenação e o guardrail recusa publicar uma exportação sem esse marcador. (Defeito corrigido a 2027-01-02: a relevância reordenava os destaques e a Anthropic/Sift caiu de 3.º para 5.º na edição desse dia; já tinha acontecido a 2026-12-29 e 2027-01-01.)
 
 ## Fluxos de atualização
 

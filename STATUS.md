@@ -1,6 +1,10 @@
 # STATUS — Daily AI News
 
-Última atualização: 2026-12-28, 09:55 (Europe/Lisbon), por Muse.
+Última atualização: 2027-01-02, por Muse.
+
+## Correção 2027-01-02 — ordem editorial dos destaques
+
+- Corrigido na fonte (espaço `ai-daily-news`): os destaques de cada edição passam a aparecer na ordem editorial registada em `DATA`, na lista e na cópia do WhatsApp; a relevância ordena só os restantes. Guardrail reforçado com o marcador `ORDEM EDITORIAL` (invariante 12 do AGENTS.md).
 
 ## Ao vivo agora
 

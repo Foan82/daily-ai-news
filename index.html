@@ -764,6 +764,14 @@
         );
       });
 
+      /* ORDEM EDITORIAL: os destaques aparecem na ordem em que estão em DATA (ordem editorial registada, pelo índice original idx); os restantes itens vêm a seguir, ordenados pela pontuação de relevância. Usada na lista visível e no texto do botão Copiar. */
+      function editorialOrder(a, b) {
+        if (!!a.destaque !== !!b.destaque) return a.destaque ? -1 : 1;
+        if (a.destaque) return a.idx - b.idx;
+        if (a.relevance !== b.relevance) return b.relevance - a.relevance;
+        return a.idx - b.idx;
+      }
+
       var categories = CATEGORY_ORDER.filter(function (c) {
         return DATA.some(function (item) { return item.cats.indexOf(c) !== -1; });
       });
@@ -871,13 +879,12 @@
           return true;
         });
 
-        // Dentro de cada dia, ordem de relevância editorial; em caso
-        // de empate mantém-se a ordem atual (idx). Aplica-se também
-        // com filtros e pesquisa.
+        // Dentro de cada dia: ORDEM EDITORIAL (destaques primeiro,
+        // na ordem de DATA; restantes por relevância). Aplica-se
+        // também com filtros e pesquisa.
         visible.sort(function (a, b) {
           if (a.day !== b.day) return a.day < b.day ? 1 : -1;
-          if (a.relevance !== b.relevance) return b.relevance - a.relevance;
-          return a.idx - b.idx;
+          return editorialOrder(a, b);
         });
 
         filtersBtn.classList.toggle("has-active",
@@ -1108,10 +1115,7 @@
         var editionItems = DATA.filter(function (item) {
           return item.day === latestDay;
         }).slice();
-        editionItems.sort(function (a, b) {
-          if (a.relevance !== b.relevance) return b.relevance - a.relevance;
-          return a.idx - b.idx;
-        });
+        editionItems.sort(editorialOrder);
         var lines = ["*" + copyLine(COPY_HEADING) + "*", "_" + copyLine(formatDayShort(latestDay)) + "_", COPY_PAGE_URL, ""];
         editionItems.slice(0, 5).forEach(function (item) {
           lines.push("*" + copyLine(item.title) + "*");

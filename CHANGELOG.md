@@ -1,5 +1,12 @@
 # CHANGELOG — Daily AI News
 
+## 2027-01-02 — Ordem editorial dos destaques (correção na fonte)
+
+- **Problema (verificado ao vivo por Muse):** na edição de 2 de janeiro, a Anthropic/Sift aparecia em 5.º em vez de 3.º, atrás da OpenAI e do RAISE Act. Os dados em `DATA` estavam na ordem editorial certa.
+- **Causa:** a página reordenava dentro de cada dia por uma pontuação interna de relevância, tanto no render da lista como em `daySummaryText()` (botão Copiar). Segurança pesa 0 nessa pontuação, por isso o item descia. Mesmo mecanismo que baralhou 2026-12-29 e 2027-01-01.
+- **Correção (aprovada por Renato):** aplicada na fonte (o espaço `ai-daily-news`): nova ordenação `editorialOrder` nos dois sítios, destaques primeiro na ordem de `DATA`, relevância só para os restantes, com o marcador `ORDEM EDITORIAL` no código.
+- **Prevenção:** o guardrail do push passa a exigir o marcador `ORDEM EDITORIAL` como invariante e o AGENTS.md ganhou o invariante 12 com esta regra.
+
 ## 2026-12-28 — Seta removida dos títulos da cópia
 
 - A pedido de Renato, cada notícia no bloco copiado do Daily passa a ser só `*título*` a bold e o link, sem a seta `→` inicial. Invariante do guardrail atualizado em conformidade.
